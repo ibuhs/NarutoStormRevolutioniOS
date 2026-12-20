@@ -16,6 +16,7 @@ The game is also in [Xenith](https://github.com/ibuhs/Xenith), one app for all o
 | --- | --- |
 | macOS | Intro movie, title, save data created at the first start and loaded after a restart, the game mode menu, Free Battle (VS Battle, Team Match, 1P VS COM and COM VS COM), character and stage select, and Ninja World Tournament from its opening film into free roaming on the island. COM VS COM Team Matches with random teams were played on all 39 stages, about 3 to 4 minutes each. The renderer paused and resumed |
 | Online Battle and parts of Ninja World Tournament | Not available: the game says they need Xbox Live |
+| iPhone Duo | First launch, 3.5 minutes on a warm phone (heat 2 throughout): recorded shaders built, then 30 FPS in 15 of 19 windows and at least 28.7 in all; no crash |
 | Disc | The executable's hash verified |
 
 ### Known issues
@@ -153,6 +154,8 @@ In Settings, **Background shader compilation** takes effect after fully closing 
 
 The game caps itself at 30 frames per second in fights and menus.
 
+On an iPhone Duo, the app's first launch lasted 3.5 minutes on a warm phone (heat 2 from start to end). The 610 recorded pipelines were built in 8.6 seconds behind **Preparing shaders**. Of the 19 windows of 300 frames after that, 15 measured 29.9 FPS or more and the lowest two 28.7; the mean was 29.8. The longest frame was 482 ms, the GPU at most 39% busy, about one processor core in use (0.8 to 1.3), and Metal used at most 774 MB with 2.6 GB left. The session drew 8 pipelines the Mac had not recorded. No frame was skipped for a missing texture.
+
 On an Apple Silicon Mac, muted, a 100-minute session played COM VS COM Team Matches with random teams on the last 25 of the 39 stages, one after another. Of 592 windows of 300 frames, 503 measured 29.9 FPS or more and 576 measured 28 or more; the mean was 29.74 FPS. The slowest windows held stage loads and the first use of new shaders. The GPU was at most 17% busy, and the process used at most 2.0 GB. When other programs loaded the Mac heavily, fights fell to 14–26 FPS with the GPU still 5% busy.
 
 ## Technical notes
@@ -173,7 +176,7 @@ The game names threads from outside, through the `SetThreadName` exception (`sub
 
 ### Shader compilation
 
-The app merges bundled recordings into its cache and displays **Preparing shaders** while Metal builds stored pipelines. A previously unseen shader can pause the game on first use. On macOS the store is under `~/Library/Caches/rexgpu-xenos-metal/shaders/shareable/`. Use [the merge tool](tools/merge_shader_store.py) with only this title's recordings. Keep the files private because they contain game code. The recordings of the Mac session above hold 166 shaders and 610 pipelines.
+The app merges bundled recordings into its cache and displays **Preparing shaders** while Metal builds stored pipelines. A previously unseen shader can pause the game on first use. On macOS the store is under `~/Library/Caches/rexgpu-xenos-metal/shaders/shareable/`. Use [the merge tool](tools/merge_shader_store.py) with only this title's recordings. Keep the files private because they contain game code. The recordings of the Mac session above hold 166 shaders and 610 pipelines; the phone's first session added 8 pipelines.
 
 ### Leaving the app
 
