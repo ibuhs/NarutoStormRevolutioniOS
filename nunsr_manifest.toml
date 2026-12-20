@@ -1,0 +1,15 @@
+template_dir = "templates"
+
+[project]
+name = "nunsr"
+sdk_version = "0.13.1"
+game_root = "input"
+
+[entrypoint]
+file_path = "input/Default.xex"
+out_directory_path = "generated/default"
+setjmp_address = 0x828F89C0
+longjmp_address = 0x828F8C90
+
+[vector_math]
+vexptefp = "exact"

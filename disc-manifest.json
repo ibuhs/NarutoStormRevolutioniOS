@@ -1,0 +1,13 @@
+{
+  "title": "Naruto Shippuden: Ultimate Ninja Storm Revolution",
+  "title_id": "4E4D0868",
+  "version": "0.0.0.4",
+  "discs": {
+    "1": {
+      "media_id": "29E320A9",
+      "executables": {
+        "Default.xex": "b9fd8ac231a96560db2b54340880f2c3d7e8d4cd4cfa1153112077f2fa8af777"
+      }
+    }
+  }
+}
